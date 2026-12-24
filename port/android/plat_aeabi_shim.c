@@ -80,3 +80,15 @@ uint32_t __aeabi_d2uiz(uint64_t a) { return __fixunsdfsi(a); }
 uint64_t __aeabi_i2d(int32_t v) { return __floatsidf(v); }
 uint64_t __aeabi_ui2d(uint32_t v) { return __floatunsidf(v); }
 uint32_t __aeabi_d2f(uint64_t a) { return __truncdfsf2(a); }
+
+int64_t __fixdfdi(uint64_t);
+uint64_t __fixunsdfdi(uint64_t);
+uint64_t __floatdidf(int64_t);
+uint64_t __floatundidf(uint64_t);
+uint32_t __floatundisf(uint64_t);
+
+uint64_t __aeabi_l2d(int64_t v) { return __floatdidf(v); }
+uint64_t __aeabi_ul2d(uint64_t v) { return __floatundidf(v); }
+int64_t __aeabi_d2lz(uint64_t a) { return __fixdfdi(a); }
+uint64_t __aeabi_d2ulz(uint64_t a) { return __fixunsdfdi(a); }
+uint32_t __aeabi_ul2f(uint64_t v) { return __floatundisf(v); }
