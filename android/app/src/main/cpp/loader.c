@@ -968,8 +968,8 @@ static void move_engine(const char *engine, const EngineRel *r, intptr_t bias) {
 static void run_initialisers(const EngineRel *r, intptr_t bias) {
     extern char **environ;
     uint32_t i;
-    for (i = 0; i < r->initSize / 8; i++) {
-        void (*fn)(int, char **, char **) = *(void (**)(int, char **, char **))(uintptr_t)(r->initAddr + bias + i * 8);
+    for (i = 0; i < r->initSize / sizeof(void *); i++) {
+        void (*fn)(int, char **, char **) = *(void (**)(int, char **, char **))(uintptr_t)(r->initAddr + bias + i * sizeof(void *));
         if (fn != NULL && (uintptr_t)fn != (uintptr_t)-1) {
             fn(0, NULL, environ);
         }
