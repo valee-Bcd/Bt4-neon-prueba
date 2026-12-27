@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">BT3 Neon</string>
+    <!-- the touch controller's texts (Dragon Rage's wording) -->
+    <string name="sp11_move_blast1">Blast 1</string>
+    <string name="sp11_move_blast2">Blast 2</string>
+    <string name="sp11_move_blast2_alt">Blast 2 ↑</string>
+    <string name="sp11_move_transform">Transformar</string>
+    <string name="sp11_move_ultimate">Ultimate</string>
+    <string name="sp11_ring_title">Anillo de selección</string>
+    <string name="sp11_smart_badge">ESP</string>
+    <string name="sp11_smart_title">Especial inteligente</string>
+    <string name="touch_all_controls">Todos los controles</string>
+    <string name="touch_ctl_menu">Menú del juego</string>
+    <string name="touch_ctl_options">Opciones del control</string>
+    <string name="touch_done">Listo</string>
+    <string name="touch_hide">Ocultar</string>
+    <string name="touch_reset">Restablecer</string>
+    <string name="touch_show">Mostrar</string>
+    <string name="touch_show_controls">Mostrar controles</string>
+</resources>
