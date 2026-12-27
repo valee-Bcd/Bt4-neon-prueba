@@ -82,18 +82,10 @@ uint64_t __aeabi_ui2d(uint32_t v) { return __floatunsidf(v); }
 uint32_t __aeabi_d2f(uint64_t a) { return __truncdfsf2(a); }
 
 /*
- * 64-bit integer <-> float conversions that the port defines itself (plat_libm.c, softfloat_ps2.c). The compiler calls the ARM EABI
- * names, whose compiler-rt versions live in the same objects as the GCC names: without these the linker takes those objects and
- * stops at "duplicate symbol".
+ * 64-bit unsigned integer -> float: softfloat_ps2.c has its own (PS2 rounding, integer code). The other 64-bit conversions
+ * (__aeabi_l2d, __aeabi_ul2d, __aeabi_d2lz, __aeabi_d2ulz) are compiler-rt's: do not define them here, plat_libm.c's own versions
+ * are built from those same conversions and would call this file back.
  */
-int64_t __fixdfdi(uint64_t);
-uint64_t __fixunsdfdi(uint64_t);
-uint64_t __floatdidf(int64_t);
-uint64_t __floatundidf(uint64_t);
 uint32_t __floatundisf(uint64_t);
 
-uint64_t __aeabi_l2d(int64_t v) { return __floatdidf(v); }
-uint64_t __aeabi_ul2d(uint64_t v) { return __floatundidf(v); }
-int64_t __aeabi_d2lz(uint64_t a) { return __fixdfdi(a); }
-uint64_t __aeabi_d2ulz(uint64_t a) { return __fixunsdfdi(a); }
 uint32_t __aeabi_ul2f(uint64_t v) { return __floatundisf(v); }
