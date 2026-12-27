@@ -1756,6 +1756,9 @@ void Port_SessionRequest(int role, const char *address, int port) {
 
 /* At the top of every vertical blank, on the game's thread (Port_VBlank). */
 void Port_SessionPoll(void) {
+#if defined(__ANDROID__) && !defined(__LP64__)
+    return; /* 32-bit Android: no online sessions, so no copy of the whole state at the first blank */
+#endif
     if (sBootTaken < 0) {
         return;
     }

@@ -444,6 +444,7 @@ uint8_t gPortGsRegs[0x2000] __attribute__((aligned(65536)));  /* and at 0x120000
 /* 32-bit Android (port/tools/android32.py): the game's main runs on a thread of its own with a 16 MB stack, as the 64-bit build does
    (the thread SDL starts has about 1 MB, which the game's big stack frames overflow). No --wrap=main: loader.c calls this wrapper. */
 extern int main(int argc, char **argv);
+uint8_t *gBt3StackTop; /* the top of the game thread's stack (Port_GameStackTop) */
 struct Bt3MainArgs {
     int argc;
     char **argv;
@@ -463,6 +464,7 @@ int __wrap_main(int argc, char **argv) {
     a.argc = argc;
     a.argv = argv;
     a.rc = 1;
+    gBt3StackTop = stack != MAP_FAILED ? (uint8_t *)stack + size : NULL;
     pthread_attr_init(&at);
     if (stack != MAP_FAILED && pthread_attr_setstack(&at, stack, size) == 0 && pthread_create(&th, &at, bt3_main_thread, &a) == 0) {
         pthread_join(th, NULL);
@@ -777,6 +779,8 @@ int Port_StateExtra(void **p, size_t *n, int max) {
 uint8_t *Port_GameStackTop(void) {
 #if PORT_LOW_REGION
     return sGameStackTop;
+#elif defined(__ANDROID__)
+    return gBt3StackTop;
 #else
     return NULL;
 #endif
